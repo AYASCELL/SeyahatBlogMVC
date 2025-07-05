@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "SifreGuncelle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Sifre Guncelleme Sayfası</h2>
+
+@using (Html.BeginForm("SifreGuncelle", "AdminAnaSayfa", FormMethod.Post))
+{
+    <div class="form-group">
+        <label>ESKİ ŞİFRENİZ:</label>
+        <input class="form-control" name="es" required />
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>YENİ ŞİFRENİZ:</label>
+        <input class="form-control" name="ys1" required />
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>YENİ ŞİFRENİZ TEKRAR:</label>
+        <input class="form-control" name="ys2" required />
+    </div>
+    <br />
+
+    <button class="btn btn-warning">KAYDET</button>
+}
+
+@if (TempData["hata"]!=null)
+{
+    <p class="alert-danger"> Eski şifreniz hatalı veya yeni şifreleriniz uyuşmuyor!!! </p>
+}

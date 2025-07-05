@@ -1,0 +1,245 @@
+﻿@using SeyahatMVC24A.Models
+@model List<TBLBLOG>
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<script src="~/Scripts/toastr.min.js"></script>
+<link href="~/Content/toastr.min.css" rel="stylesheet" />
+
+
+@{
+    DbSeyehat24AEntities db = new DbSeyehat24AEntities();
+    string isim = "zz";
+}
+
+<div class="card">
+    <h5 class="card-header">BLOG LİSTESİ</h5>
+    <a href="/AdminBlog/YeniBlog" type="button" class="btn rounded-pill btn-outline-info">Yeni Blog Ekle</a>
+    <br />
+    <div class="table-responsive text-nowrap">
+        <table class="table table-hover" id="blg">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>BAŞLIK</th>
+                    <th>TARİH</th>
+                    <th>RESİM</th>
+                    <th>BEGENİ</th>
+                    <th>GÖRSELLER</th>
+                    <th>Düzenle</th>
+                    <th>SİL(2)</th>
+                    <th>SİL(3)</th>
+
+                </tr>
+            </thead>
+            <tbody class="table-border-bottom-0">
+                @foreach (var x in Model)
+                {
+                    isim = isim + @x.BLOGID;
+                    <tr>
+                        <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>@x.BLOGID</strong></td>
+                        <td><i class="fab fa-angular fa-lg text-danger me-3"></i> <strong>@x.BASLIK</strong></td>
+                        <td>@x.TARIH.Value.ToString("dd.MMM.yyyy")</td>
+                        <td><img src="~/Resimler/@x.RESIM" height="100" /></td>
+                        <td><span class="badge bg-label-primary me-1">@x.BEGENI</span></td>
+                        <td>
+                            @{ var gorseller = db.TBLBLOGRESIM.Where(c => c.BLOGID == x.BLOGID).ToList();}
+                            <ul class="list-unstyled users-list m-0 avatar-group d-flex align-items-center">
+                                @foreach (var item in gorseller)
+                                {
+                                    <li data-bs-toggle="tooltip" data-popup="tooltip-custom" data-bs-placement="top"
+                                        class="avatar avatar-lg pull-up" title="" data-bs-original-title="Lilian Fuller">
+                                        <img src="~/Resimler/@item.RESIM" alt="Avatar" class="rounded-circle">
+                                    </li>
+                                }
+                            </ul>
+                        </td>
+
+                        <td>
+                            <div class="dropdown">
+                                <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown">
+                                    <i class="bx bx-dots-vertical-rounded"></i>
+                                </button>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="/AdminBlog/BlogGetir/@x.BLOGID"><i class="bx bx-edit-alt me-1"></i> Düzenle</a>
+
+                                    &nbsp;&nbsp;&nbsp;&nbsp; <i class="bx bx-trash me-1"></i>
+                                    @Html.ActionLink("Onaylı Sil", "Sil", new { id = x.BLOGID }, new
+                            {
+                                @onclick = "return confirm" + "('Bu Kaydı Silmek İstediğinize Emin " +
+                                     "misiniz?');"
+                            })
+
+                                    <a class="dropdown-item" href="/AdminBlog/GorselEkle/@x.BLOGID">
+                                    <i class="bx bx-bookmarks me-1"></i> Görsel Ekle</a>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#@isim">
+                                Popup Sil
+                            </button>
+
+                            <!-- Modal -->
+                            <div class="modal fade" id="@isim" tabindex="-1" aria-hidden="true">
+                                <div class="modal-dialog" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel1"> BLOG SİL </h5>
+                                            <button type="button"
+                                                    class="btn-close"
+                                                    data-bs-dismiss="modal"
+                                                    aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+
+                                            <h3> @x.BASLIK Bloğunu silmek istediğinize <br /> emin misiniz?</h3>
+
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                                İPTAL
+                                            </button>
+                                            <a href="/AdminBlog/Sil/@x.BLOGID" type="button" class="btn btn-primary">EVET</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <input type="submit" name="btn" value="Sweet Onaylı Sil"
+                                   class="btn btn-primary btn-sm btnSil"
+                                   data-id="@x.BLOGID" data-content="@x.BASLIK" />
+                        </td>
+                    </tr>
+                }
+
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@if (TempData["ekle"] != null)
+{
+    <script>
+        toastr["success"]("Yeni Blog Kaydınız Tamamlandı!")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-right",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+
+@if (TempData["guncelle"] != null)
+{
+    <script>
+        toastr["warning"]("Blog üzerindeki değişiklikler kaydedildi!")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-center",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+@if (TempData["sil"] != null)
+{
+    <script>
+        toastr["warning"]("Blog Kaydınız Silindi")
+
+        toastr.options = {
+            "closeButton": false,
+            "debug": false,
+            "newestOnTop": false,
+            "progressBar": false,
+            "positionClass": "toast-top-center",
+            "preventDuplicates": false,
+            "onclick": null,
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "timeOut": "5000",
+            "extendedTimeOut": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear",
+            "showMethod": "fadeIn",
+            "hideMethod": "fadeOut"
+        }
+    </script>
+}
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script type="text/javascript">        
+        $(function () {
+            $("#blg").on("click", ".btnSil", function () {
+                var btn = $(this);
+                var deletetr = $(this).closest('tr');
+                Swal.fire({
+                    title: 'BLOG SİL',
+                    text: "Onaylarsanız bloğunuz kalıcı olarak silinecek!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#2541ab',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'EVET',
+                    cancelButtonText: "Vazgeçtimmmm",
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        var id = btn.data("id");
+                        $.ajax({
+                            type: "post",
+                            url: "/AdminBlog/Sil/" + id,
+                            data: { id: id },
+                            success: function () {
+                                deletetr.remove();
+                            }
+                        });
+                        Swal.fire(
+                            'SİLDİM!',
+                            'Bloğunuz artık Yok',
+                            'success'                        )
+                    }
+                })
+            });
+        });
+</script>
+
+

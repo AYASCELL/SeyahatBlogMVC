@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="d3a8283e1ade41bdbd844b2013256be4" Name="Diagram1">
+        <EntityTypeShape EntityType="DbSeyehat24AModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLANASAYFA" Width="1.5" PointX="5.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLBLOG" Width="1.5" PointX="0.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLBLOGRESIM" Width="1.5" PointX="3" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLYORUM" Width="1.5" PointX="3" PointY="3.75" IsExpanded="true" />
+        <AssociationConnector Association="DbSeyehat24AModel.FK_TBLBLOGRESIM_TBLBLOG" ManuallyRouted="false" />
+        <AssociationConnector Association="DbSeyehat24AModel.FK_TBLYORUM_TBLBLOG" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLADMIN" Width="1.5" PointX="8.125" PointY="2.25" />
+        <EntityTypeShape EntityType="DbSeyehat24AModel.TBLUYELER" Width="1.5" PointX="10.75" PointY="1.875" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

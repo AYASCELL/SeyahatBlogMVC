@@ -1,0 +1,30 @@
+﻿@using SeyahatMVC24A.Models
+@model List<TBLBLOG>
+
+
+
+
+
+
+<aside class="single_sidebar_widget popular_post_widget">
+    <h4 class="widget_title">En Beğenilenler</h4>
+
+    @foreach (var x in Model)
+    {
+
+        DateTime bugunTarihi = DateTime.Now;
+        DateTime blogtarihi = Convert.ToDateTime(x.TARIH);
+        TimeSpan ts = bugunTarihi-blogtarihi;
+               
+        <div class="media post_item">
+            <img src="~/Resimler/@x.RESIM" width="100" alt="post">
+            <div class="media-body">
+                <a href="blog-details.html"><h5>@x.BASLIK</h5></a>
+
+                <p>@ts.Days.ToString() gün önce</p>
+
+            </div>
+        </div>
+    }
+    <div class="br"></div>
+</aside>

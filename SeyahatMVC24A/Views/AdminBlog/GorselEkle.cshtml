@@ -1,0 +1,103 @@
+﻿@using SeyahatMVC24A.Models
+@model List<TBLBLOGRESIM>
+
+@{
+    ViewBag.Title = "GorselEkle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2>Görsel Ekleme Sayfası</h2>
+
+@using (Html.BeginForm("GorselKaydet", "AdminBlog", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        BLOG ID
+        <input type="text"
+               name="BLOGID"
+               readonly
+               class="form-control"
+               @*hidden*@
+               value="@ViewBag.blogidd" />
+    </div>
+    <br />
+
+    <div class="form-group">
+        YAZI
+        <input type="text" name="YAZI" class="form-control" />
+    </div>
+    <br />
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                @Html.Label("RESİM SEÇÇÇ")
+                <input class="form-control"
+                       id="resim"
+                       required
+                       type="file"
+                       onchange="$('.resim')[0].src =
+        window.URL.createObjectURL(this.files[0])"
+                       name="RESIM" />
+            </div>
+        </div>
+        <div class="col-md-8">
+            <img class="resim" id="secilenresim"
+                 style="width:200px;height:200px;
+                            border:3px solid purple" />
+        </div>
+    </div>
+    <br />
+
+    <button class="btn btn-warning">KAYDET</button>
+    <br />
+    <br />
+}
+
+<hr />
+
+@if (Model.Count > 0)
+{
+    <h3>BU BLOG İÇİN KULLANILAN GÖRSELLER</h3>
+
+    <div class="col-md-6">
+        <table class="table table-bordered">
+            <tr>
+                <td>ID</td>
+                <td>YAZI</td>
+                <td>RESIM</td>
+                <td>SİL</td>
+            </tr>
+            @foreach (var x in Model.OrderByDescending(c => c.ID).ToList())
+            {
+                <tr>
+                    <td>@x.ID</td>
+                    <td>@x.YAZI</td>
+                    <td><img src="~/Resimler/@x.RESIM" height="150" /></td>
+                    <td><a href="/AdminBlog/GorselSil/@x.ID" class="btn btn-danger">SİL</a></td>
+                </tr>
+            }
+        </table>
+    </div>
+}
+
+else
+{
+    <div class="alert-success col-md-6">
+        <h3>Bu blog için bir görsel kaydı yok!</h3>
+    </div>
+}
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["gorsel"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Görsel Kaydı Eklendi!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+

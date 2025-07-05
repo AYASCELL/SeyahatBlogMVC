@@ -1,0 +1,13 @@
+﻿@using SeyahatMVC24A.Models
+@model List<TBLBLOGRESIM>
+
+
+<div class="row">
+    @foreach (var x in Model)
+    {
+        <div class="col-6">
+            <img class="img-fluid" style="margin-bottom:10px;" 
+                 src="~/Resimler/@x.RESIM" alt="">
+        </div>
+    }
+</div>

@@ -1,0 +1,777 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{DA8F3320-97D5-4BD9-A0D4-E85AF38FEDA2}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SeyahatMVC24A</RootNamespace>
+    <AssemblyName>SeyahatMVC24A</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44396</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PagedList, Version=1.17.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.1.17.0.0\lib\net40\PagedList.dll</HintPath>
+    </Reference>
+    <Reference Include="PagedList.Mvc, Version=4.5.0.0, Culture=neutral, PublicKeyToken=abbb863e9397c5e1, processorArchitecture=MSIL">
+      <HintPath>..\packages\PagedList.Mvc.4.5.0.0\lib\net40\PagedList.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.1\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.9.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.9\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Controllers\AdminAnaSayfaController.cs" />
+    <Compile Include="Controllers\AdminBlogController.cs" />
+    <Compile Include="Controllers\AdminYorumController.cs" />
+    <Compile Include="Controllers\AnaSayfaController.cs" />
+    <Compile Include="Controllers\BlogController.cs" />
+    <Compile Include="Controllers\DenemeController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\LoginController.cs" />
+    <Compile Include="Controllers\UyeController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Model1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Sinifim.cs" />
+    <Compile Include="Models\sysdiagrams.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLADMIN.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLANASAYFA.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLBLOG.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLBLOGRESIM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLUYELER.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\TBLYORUM.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\PagedList.css" />
+    <Content Include="Content\toastr.css" />
+    <Content Include="Content\toastr.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="foodfun\about.html" />
+    <Content Include="foodfun\assets\css\animate-3.7.0.css" />
+    <Content Include="foodfun\assets\css\bootstrap-4.1.3.min.css" />
+    <Content Include="foodfun\assets\css\font-awesome-4.7.0.min.css" />
+    <Content Include="foodfun\assets\css\jquery.datetimepicker.min.css" />
+    <Content Include="foodfun\assets\css\nice-select.css" />
+    <Content Include="foodfun\assets\css\owl-carousel.min.css" />
+    <Content Include="foodfun\assets\css\style.css" />
+    <Content Include="foodfun\assets\fonts\flat-icon\flaticon.css" />
+    <Content Include="foodfun\assets\fonts\flat-icon\flaticon.html" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.svg" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.svg" />
+    <Content Include="foodfun\assets\images\about-bg.jpg" />
+    <Content Include="foodfun\assets\images\banner-bg.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c2.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c3.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c4.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c5.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\c6.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\feature-img1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\next.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\post-img1.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\post-img2.jpg" />
+    <Content Include="foodfun\assets\images\blog-details\prev.jpg" />
+    <Content Include="foodfun\assets\images\blog\add.jpg" />
+    <Content Include="foodfun\assets\images\blog\author.png" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-1.jpg" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-2.jpg" />
+    <Content Include="foodfun\assets\images\blog\cat-post\cat-post-3.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-1.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-2.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-3.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-4.jpg" />
+    <Content Include="foodfun\assets\images\blog\main-blog\m-blog-5.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post1.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post2.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post3.jpg" />
+    <Content Include="foodfun\assets\images\blog\popular-post\post4.jpg" />
+    <Content Include="foodfun\assets\images\contact-bg.jpg" />
+    <Content Include="foodfun\assets\images\customer1.png" />
+    <Content Include="foodfun\assets\images\customer2.png" />
+    <Content Include="foodfun\assets\images\deshes1.png" />
+    <Content Include="foodfun\assets\images\deshes2.png" />
+    <Content Include="foodfun\assets\images\elements\a.jpg" />
+    <Content Include="foodfun\assets\images\elements\a2.jpg" />
+    <Content Include="foodfun\assets\images\elements\d.jpg" />
+    <Content Include="foodfun\assets\images\elements\disabled-check.png" />
+    <Content Include="foodfun\assets\images\elements\disabled-radio.png" />
+    <Content Include="foodfun\assets\images\elements\f1.jpg" />
+    <Content Include="foodfun\assets\images\elements\f2.jpg" />
+    <Content Include="foodfun\assets\images\elements\f3.jpg" />
+    <Content Include="foodfun\assets\images\elements\f4.jpg" />
+    <Content Include="foodfun\assets\images\elements\f5.jpg" />
+    <Content Include="foodfun\assets\images\elements\f6.jpg" />
+    <Content Include="foodfun\assets\images\elements\f7.jpg" />
+    <Content Include="foodfun\assets\images\elements\f8.jpg" />
+    <Content Include="foodfun\assets\images\elements\g1.jpg" />
+    <Content Include="foodfun\assets\images\elements\g2.jpg" />
+    <Content Include="foodfun\assets\images\elements\g3.jpg" />
+    <Content Include="foodfun\assets\images\elements\g4.jpg" />
+    <Content Include="foodfun\assets\images\elements\g5.jpg" />
+    <Content Include="foodfun\assets\images\elements\g6.jpg" />
+    <Content Include="foodfun\assets\images\elements\g7.jpg" />
+    <Content Include="foodfun\assets\images\elements\g8.jpg" />
+    <Content Include="foodfun\assets\images\elements\primary-check.png" />
+    <Content Include="foodfun\assets\images\elements\primary-radio.png" />
+    <Content Include="foodfun\assets\images\elements\success-check.png" />
+    <Content Include="foodfun\assets\images\elements\success-radio.png" />
+    <Content Include="foodfun\assets\images\elements\user1.png" />
+    <Content Include="foodfun\assets\images\elements\user2.png" />
+    <Content Include="foodfun\assets\images\food-bg.png" />
+    <Content Include="foodfun\assets\images\food1.jpg" />
+    <Content Include="foodfun\assets\images\food2.jpg" />
+    <Content Include="foodfun\assets\images\food3.jpg" />
+    <Content Include="foodfun\assets\images\food4.jpg" />
+    <Content Include="foodfun\assets\images\food5.jpg" />
+    <Content Include="foodfun\assets\images\food6.jpg" />
+    <Content Include="foodfun\assets\images\logo\favicon.png" />
+    <Content Include="foodfun\assets\images\logo\logo.png" />
+    <Content Include="foodfun\assets\images\logo\logo2.png" />
+    <Content Include="foodfun\assets\images\menu-bg.jpg" />
+    <Content Include="foodfun\assets\images\quote.png" />
+    <Content Include="foodfun\assets\images\reservation-bg.jpg" />
+    <Content Include="foodfun\assets\images\table-bg.jpg" />
+    <Content Include="foodfun\assets\images\testimonial-bg.jpg" />
+    <Content Include="foodfun\assets\images\update1.jpg" />
+    <Content Include="foodfun\assets\images\update2.jpg" />
+    <Content Include="foodfun\assets\images\update3.jpg" />
+    <Content Include="foodfun\assets\images\welcome-bg.png" />
+    <Content Include="foodfun\assets\js\main.js" />
+    <Content Include="foodfun\assets\js\vendor\bootstrap-4.1.3.min.js" />
+    <Content Include="foodfun\assets\js\vendor\gmaps.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery-2.2.4.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery.datetimepicker.full.min.js" />
+    <Content Include="foodfun\assets\js\vendor\jquery.nice-select.min.js" />
+    <Content Include="foodfun\assets\js\vendor\owl-carousel.min.js" />
+    <Content Include="foodfun\assets\js\vendor\wow.min.js" />
+    <Content Include="foodfun\blog-details.html" />
+    <Content Include="foodfun\blog-home.html" />
+    <Content Include="foodfun\contact-us.html" />
+    <Content Include="foodfun\elements.html" />
+    <Content Include="foodfun\index.html" />
+    <Content Include="foodfun\menu.html" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Models\Model1.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>Model1.Context.cs</LastGenOutput>
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Models\Model1.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>Model1.edmx</DependentUpon>
+      <LastGenOutput>Model1.cs</LastGenOutput>
+    </Content>
+    <Content Include="Resimler\Antalya1.jpg" />
+    <Content Include="Resimler\Antalya2.jpg" />
+    <Content Include="Resimler\Antalya3.jpg" />
+    <Content Include="Resimler\Antalya4.jpg" />
+    <Content Include="Resimler\Antalya5.jpg" />
+    <Content Include="Resimler\Antalya6.jpg" />
+    <Content Include="Resimler\bosyildiz.png" />
+    <Content Include="Resimler\doluyildiz.png" />
+    <Content Include="Resimler\geziresim.jpg" />
+    <Content Include="Resimler\Isparta1.jpg" />
+    <Content Include="Resimler\Isparta2.jpg" />
+    <Content Include="Resimler\Isparta3.jpg" />
+    <Content Include="Resimler\Isparta4.jpg" />
+    <Content Include="Resimler\Isparta5.jpg" />
+    <Content Include="Resimler\Isparta6.jpg" />
+    <Content Include="Resimler\like.png" />
+    <Content Include="Resimler\Rize1.jpg" />
+    <Content Include="Resimler\Rize2.jpg" />
+    <Content Include="Resimler\Rize3.jpg" />
+    <Content Include="Resimler\Rize4.jpg" />
+    <Content Include="Resimler\Rize5.jpg" />
+    <Content Include="Resimler\Rize6.jpg" />
+    <Content Include="Resimler\yorumcu.jpg" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="foodfun\assets\css\style.map" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.eot" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.ttf" />
+    <Content Include="foodfun\assets\fonts\flat-icon\Flaticon.woff" />
+    <Content Include="foodfun\assets\fonts\flat-icon\_flaticon.scss" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.eot" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.ttf" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.woff" />
+    <Content Include="foodfun\assets\fonts\fontawesome-webfont.woff2" />
+    <Content Include="foodfun\assets\fonts\FontAwesome.otf" />
+    <Content Include="foodfun\assets\images\blog\cat-post\Thumbs.db" />
+    <Content Include="foodfun\assets\images\blog\main-blog\Thumbs.db" />
+    <Content Include="foodfun\assets\images\blog\popular-post\Thumbs.db" />
+    <Content Include="foodfun\assets\images\elements\Thumbs.db" />
+    <Content Include="foodfun\assets\images\elements\_DS_Store" />
+    <Content Include="foodfun\assets\sass\base\_base.scss" />
+    <Content Include="foodfun\assets\sass\layout\_about.scss" />
+    <Content Include="foodfun\assets\sass\layout\_banner.scss" />
+    <Content Include="foodfun\assets\sass\layout\_blog-details.scss" />
+    <Content Include="foodfun\assets\sass\layout\_blog-home.scss" />
+    <Content Include="foodfun\assets\sass\layout\_contact.scss" />
+    <Content Include="foodfun\assets\sass\layout\_deshes.scss" />
+    <Content Include="foodfun\assets\sass\layout\_elements.scss" />
+    <Content Include="foodfun\assets\sass\layout\_food.scss" />
+    <Content Include="foodfun\assets\sass\layout\_footer.scss" />
+    <Content Include="foodfun\assets\sass\layout\_header.scss" />
+    <Content Include="foodfun\assets\sass\layout\_menu.scss" />
+    <Content Include="foodfun\assets\sass\layout\_nav.scss" />
+    <Content Include="foodfun\assets\sass\layout\_preloader.scss" />
+    <Content Include="foodfun\assets\sass\layout\_reservation.scss" />
+    <Content Include="foodfun\assets\sass\layout\_table.scss" />
+    <Content Include="foodfun\assets\sass\layout\_testimonial.scss" />
+    <Content Include="foodfun\assets\sass\layout\_update.scss" />
+    <Content Include="foodfun\assets\sass\layout\_welcome.scss" />
+    <Content Include="foodfun\assets\sass\module\_btn.scss" />
+    <Content Include="foodfun\assets\sass\module\_form.scss" />
+    <Content Include="foodfun\assets\sass\module\_other.scss" />
+    <Content Include="foodfun\assets\sass\setting\_mixin.scss" />
+    <Content Include="foodfun\assets\sass\setting\_variable.scss" />
+    <Content Include="foodfun\assets\sass\style.scss" />
+    <Content Include="foodfun\Thumbs.db" />
+    <EntityDeploy Include="Models\Model1.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>Model1.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="Models\Model1.edmx.diagram">
+      <DependentUpon>Model1.edmx</DependentUpon>
+    </Content>
+    <Content Include="Content\toastr.scss" />
+    <Content Include="Content\toastr.less" />
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="AdminTema\assets\css\demo.css" />
+    <Content Include="AdminTema\assets\img\avatars\1.png" />
+    <Content Include="AdminTema\assets\img\avatars\5.png" />
+    <Content Include="AdminTema\assets\img\avatars\6.png" />
+    <Content Include="AdminTema\assets\img\avatars\7.png" />
+    <Content Include="AdminTema\assets\img\backgrounds\18.jpg" />
+    <Content Include="AdminTema\assets\img\elements\1.jpg" />
+    <Content Include="AdminTema\assets\img\elements\11.jpg" />
+    <Content Include="AdminTema\assets\img\elements\12.jpg" />
+    <Content Include="AdminTema\assets\img\elements\13.jpg" />
+    <Content Include="AdminTema\assets\img\elements\17.jpg" />
+    <Content Include="AdminTema\assets\img\elements\18.jpg" />
+    <Content Include="AdminTema\assets\img\elements\19.jpg" />
+    <Content Include="AdminTema\assets\img\elements\2.jpg" />
+    <Content Include="AdminTema\assets\img\elements\20.jpg" />
+    <Content Include="AdminTema\assets\img\elements\3.jpg" />
+    <Content Include="AdminTema\assets\img\elements\4.jpg" />
+    <Content Include="AdminTema\assets\img\elements\5.jpg" />
+    <Content Include="AdminTema\assets\img\elements\7.jpg" />
+    <Content Include="AdminTema\assets\img\favicon\favicon.ico" />
+    <Content Include="AdminTema\assets\img\icons\brands\asana.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\behance.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\dribbble.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\facebook.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\github.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\google.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\instagram.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\mailchimp.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\slack.png" />
+    <Content Include="AdminTema\assets\img\icons\brands\twitter.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\cc-primary.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\cc-success.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\cc-warning.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\chart-success.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\chart.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\paypal.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\wallet-info.png" />
+    <Content Include="AdminTema\assets\img\icons\unicons\wallet.png" />
+    <Content Include="AdminTema\assets\img\illustrations\girl-doing-yoga-light.png" />
+    <Content Include="AdminTema\assets\img\illustrations\man-with-laptop-light.png" />
+    <Content Include="AdminTema\assets\img\illustrations\page-misc-error-light.png" />
+    <Content Include="AdminTema\assets\img\layouts\layout-container-light.png" />
+    <Content Include="AdminTema\assets\img\layouts\layout-fluid-light.png" />
+    <Content Include="AdminTema\assets\img\layouts\layout-without-menu-light.png" />
+    <Content Include="AdminTema\assets\img\layouts\layout-without-navbar-light.png" />
+    <Content Include="AdminTema\assets\js\config.js" />
+    <Content Include="AdminTema\assets\js\dashboards-analytics.js" />
+    <Content Include="AdminTema\assets\js\extended-ui-perfect-scrollbar.js" />
+    <Content Include="AdminTema\assets\js\form-basic-inputs.js" />
+    <Content Include="AdminTema\assets\js\main.js" />
+    <Content Include="AdminTema\assets\js\pages-account-settings-account.js" />
+    <Content Include="AdminTema\assets\js\ui-modals.js" />
+    <Content Include="AdminTema\assets\js\ui-popover.js" />
+    <Content Include="AdminTema\assets\js\ui-toasts.js" />
+    <Content Include="AdminTema\assets\vendor\css\core.css" />
+    <Content Include="AdminTema\assets\vendor\css\pages\page-account-settings.css" />
+    <Content Include="AdminTema\assets\vendor\css\pages\page-auth.css" />
+    <Content Include="AdminTema\assets\vendor\css\pages\page-icons.css" />
+    <Content Include="AdminTema\assets\vendor\css\pages\page-misc.css" />
+    <Content Include="AdminTema\assets\vendor\css\theme-default.css" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons.css" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons\boxicons.svg" />
+    <Content Include="AdminTema\assets\vendor\js\bootstrap.js" />
+    <Content Include="AdminTema\assets\vendor\js\helpers.js" />
+    <Content Include="AdminTema\assets\vendor\js\menu.js" />
+    <Content Include="AdminTema\assets\vendor\libs\apex-charts\apex-charts.css" />
+    <Content Include="AdminTema\assets\vendor\libs\apex-charts\apexcharts.js" />
+    <Content Include="AdminTema\assets\vendor\libs\highlight\highlight-github.css" />
+    <Content Include="AdminTema\assets\vendor\libs\highlight\highlight.css" />
+    <Content Include="AdminTema\assets\vendor\libs\highlight\highlight.js" />
+    <Content Include="AdminTema\assets\vendor\libs\jquery\jquery.js" />
+    <Content Include="AdminTema\assets\vendor\libs\masonry\masonry.js" />
+    <Content Include="AdminTema\assets\vendor\libs\perfect-scrollbar\perfect-scrollbar.css" />
+    <Content Include="AdminTema\assets\vendor\libs\perfect-scrollbar\perfect-scrollbar.js" />
+    <Content Include="AdminTema\assets\vendor\libs\popper\popper.js" />
+    <Content Include="AdminTema\build-config.js" />
+    <Content Include="AdminTema\documentation.html" />
+    <Content Include="AdminTema\gulpfile.js" />
+    <Content Include="AdminTema\html\auth-forgot-password-basic.html" />
+    <Content Include="AdminTema\html\auth-login-basic.html" />
+    <Content Include="AdminTema\html\auth-register-basic.html" />
+    <Content Include="AdminTema\html\cards-basic.html" />
+    <Content Include="AdminTema\html\extended-ui-perfect-scrollbar.html" />
+    <Content Include="AdminTema\html\extended-ui-text-divider.html" />
+    <Content Include="AdminTema\html\form-layouts-horizontal.html" />
+    <Content Include="AdminTema\html\form-layouts-vertical.html" />
+    <Content Include="AdminTema\html\forms-basic-inputs.html" />
+    <Content Include="AdminTema\html\forms-input-groups.html" />
+    <Content Include="AdminTema\html\icons-boxicons.html" />
+    <Content Include="AdminTema\html\index.html" />
+    <Content Include="AdminTema\html\layouts-blank.html" />
+    <Content Include="AdminTema\html\layouts-container.html" />
+    <Content Include="AdminTema\html\layouts-fluid.html" />
+    <Content Include="AdminTema\html\layouts-without-menu.html" />
+    <Content Include="AdminTema\html\layouts-without-navbar.html" />
+    <Content Include="AdminTema\html\pages-account-settings-account.html" />
+    <Content Include="AdminTema\html\pages-account-settings-connections.html" />
+    <Content Include="AdminTema\html\pages-account-settings-notifications.html" />
+    <Content Include="AdminTema\html\pages-misc-error.html" />
+    <Content Include="AdminTema\html\pages-misc-under-maintenance.html" />
+    <Content Include="AdminTema\html\tables-basic.html" />
+    <Content Include="AdminTema\html\ui-accordion.html" />
+    <Content Include="AdminTema\html\ui-alerts.html" />
+    <Content Include="AdminTema\html\ui-badges.html" />
+    <Content Include="AdminTema\html\ui-buttons.html" />
+    <Content Include="AdminTema\html\ui-carousel.html" />
+    <Content Include="AdminTema\html\ui-collapse.html" />
+    <Content Include="AdminTema\html\ui-dropdowns.html" />
+    <Content Include="AdminTema\html\ui-footer.html" />
+    <Content Include="AdminTema\html\ui-list-groups.html" />
+    <Content Include="AdminTema\html\ui-modals.html" />
+    <Content Include="AdminTema\html\ui-navbar.html" />
+    <Content Include="AdminTema\html\ui-offcanvas.html" />
+    <Content Include="AdminTema\html\ui-pagination-breadcrumbs.html" />
+    <Content Include="AdminTema\html\ui-progress.html" />
+    <Content Include="AdminTema\html\ui-spinners.html" />
+    <Content Include="AdminTema\html\ui-tabs-pills.html" />
+    <Content Include="AdminTema\html\ui-toasts.html" />
+    <Content Include="AdminTema\html\ui-tooltips-popovers.html" />
+    <Content Include="AdminTema\html\ui-typography.html" />
+    <Content Include="AdminTema\index.html" />
+    <Content Include="AdminTema\js\bootstrap.js" />
+    <Content Include="AdminTema\js\helpers.js" />
+    <Content Include="AdminTema\js\menu.js" />
+    <Content Include="AdminTema\libs\apex-charts\apexcharts.js" />
+    <Content Include="AdminTema\libs\highlight\highlight.js" />
+    <Content Include="AdminTema\libs\jquery\jquery.js" />
+    <Content Include="AdminTema\libs\masonry\masonry.js" />
+    <Content Include="AdminTema\libs\perfect-scrollbar\perfect-scrollbar.js" />
+    <Content Include="AdminTema\libs\popper\popper.js" />
+    <Content Include="AdminTema\tasks\build.js" />
+    <Content Include="AdminTema\tasks\prod.js" />
+    <Content Include="AdminTema\webpack.config.js" />
+    <Content Include="Scripts\toastr.js" />
+    <Content Include="Scripts\toastr.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\LayoutGezi.cshtml" />
+    <Content Include="Views\AnaSayfa\Index.cshtml" />
+    <Content Include="Views\AnaSayfa\Hakkimda.cshtml" />
+    <Content Include="Views\Blog\BlogDetay.cshtml" />
+    <Content Include="Views\Deneme\Index.cshtml" />
+    <Content Include="Views\Deneme\PartialSagKose.cshtml" />
+    <Content Include="Views\Deneme\PartialPopular.cshtml" />
+    <Content Include="Views\Blog\PartialResimler.cshtml" />
+    <Content Include="Views\Blog\PartialYorumlar.cshtml" />
+    <Content Include="Views\Blog\PartialYorumyap.cshtml" />
+    <Content Include="Views\Blog\TumBloglar.cshtml" />
+    <Content Include="Views\Blog\saghakkimda.cshtml" />
+    <Content Include="Views\Blog\sagpopulerPartial.cshtml" />
+    <Content Include="AdminTema\.browserslistrc" />
+    <Content Include="AdminTema\.eslintignore" />
+    <Content Include="AdminTema\.eslintrc.json" />
+    <Content Include="AdminTema\.github\workflows\handle-new-issue-comment.yml" />
+    <Content Include="AdminTema\.github\workflows\handle-new-issue.yml" />
+    <Content Include="AdminTema\.github\workflows\issue-staler.yml" />
+    <Content Include="AdminTema\.gitignore" />
+    <Content Include="AdminTema\.prettierignore" />
+    <Content Include="AdminTema\.prettierrc.json" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons\boxicons.eot" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons\boxicons.ttf" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons\boxicons.woff" />
+    <Content Include="AdminTema\assets\vendor\fonts\boxicons\boxicons.woff2" />
+    <Content Include="AdminTema\CHANGELOG.md" />
+    <Content Include="AdminTema\fonts\boxicons.scss" />
+    <Content Include="AdminTema\libs\apex-charts\apex-charts.scss" />
+    <Content Include="AdminTema\libs\highlight\highlight-github.scss" />
+    <Content Include="AdminTema\libs\highlight\highlight.scss" />
+    <Content Include="AdminTema\libs\perfect-scrollbar\perfect-scrollbar.scss" />
+    <Content Include="AdminTema\LICENSE.md" />
+    <Content Include="AdminTema\package-lock.json" />
+    <Content Include="AdminTema\package.json" />
+    <Content Include="AdminTema\README.md" />
+    <Content Include="AdminTema\scss\core.scss" />
+    <Content Include="AdminTema\scss\pages\page-account-settings.scss" />
+    <Content Include="AdminTema\scss\pages\page-auth.scss" />
+    <Content Include="AdminTema\scss\pages\page-icons.scss" />
+    <Content Include="AdminTema\scss\pages\page-misc.scss" />
+    <Content Include="AdminTema\scss\theme-default.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_floating-labels.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_form-control.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_form-range.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_form-select.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_input-group.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_labels.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\forms\_validation.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_alert.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_badge.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_buttons.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_caret.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_dropdown.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_forms.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_list-group.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_misc.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_navs.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_pagination.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_progress.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_table-variants.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\mixins\_toasts.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_accordion.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_alert.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_badge.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_breadcrumb.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_button-group.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_buttons.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_card.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_carousel.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_close.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_dropdown.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_forms.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_functions.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_include.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_list-group.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_mixins.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_modal.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_nav.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_navbar.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_offcanvas.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_pagination.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_popover.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_progress.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_reboot.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_root.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_spinners.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_tables.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_toasts.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_tooltip.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_type.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_utilities-ltr.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_utilities.scss" />
+    <Content Include="AdminTema\scss\_bootstrap-extended\_variables.scss" />
+    <Content Include="AdminTema\scss\_bootstrap.scss" />
+    <Content Include="AdminTema\scss\_colors.scss" />
+    <Content Include="AdminTema\scss\_components.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_app-brand.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_avatar.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_footer.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_menu.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_misc.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_navbar.scss" />
+    <Content Include="AdminTema\scss\_components\mixins\_text-divider.scss" />
+    <Content Include="AdminTema\scss\_components\_app-brand.scss" />
+    <Content Include="AdminTema\scss\_components\_avatar.scss" />
+    <Content Include="AdminTema\scss\_components\_base.scss" />
+    <Content Include="AdminTema\scss\_components\_common.scss" />
+    <Content Include="AdminTema\scss\_components\_footer.scss" />
+    <Content Include="AdminTema\scss\_components\_include.scss" />
+    <Content Include="AdminTema\scss\_components\_layout.scss" />
+    <Content Include="AdminTema\scss\_components\_menu.scss" />
+    <Content Include="AdminTema\scss\_components\_mixins.scss" />
+    <Content Include="AdminTema\scss\_components\_text-divider.scss" />
+    <Content Include="AdminTema\scss\_components\_variables.scss" />
+    <Content Include="AdminTema\scss\_custom-variables\_bootstrap-extended.scss" />
+    <Content Include="AdminTema\scss\_custom-variables\_components.scss" />
+    <Content Include="AdminTema\scss\_custom-variables\_libs.scss" />
+    <Content Include="AdminTema\scss\_custom-variables\_pages.scss" />
+    <Content Include="AdminTema\scss\_custom-variables\_support.scss" />
+    <Content Include="AdminTema\scss\_theme\_common.scss" />
+    <Content Include="AdminTema\scss\_theme\_theme.scss" />
+    <Content Include="AdminTema\yarn.lock" />
+    <Content Include="Views\Shared\AdminLayout.cshtml" />
+    <Content Include="Views\AdminAnaSayfa\Index.cshtml" />
+    <Content Include="Views\AdminBlog\Index.cshtml" />
+    <Content Include="Views\AdminBlog\YeniBlog.cshtml" />
+    <Content Include="Views\AdminBlog\BlogGetir.cshtml" />
+    <Content Include="Views\AdminBlog\Deneme.cshtml" />
+    <Content Include="Views\AdminBlog\GorselEkle.cshtml" />
+    <Content Include="Views\Login\Login.cshtml" />
+    <Content Include="Views\AdminAnaSayfa\AdminEkle.cshtml" />
+    <Content Include="Views\AdminAnaSayfa\SifreGuncelle.cshtml" />
+    <Content Include="Views\AdminAnaSayfa\Hakkimda.cshtml" />
+    <Content Include="Views\AdminYorum\Index.cshtml" />
+    <Content Include="Views\Uye\UyeOl.cshtml" />
+    <Content Include="Views\Uye\UyeGiris.cshtml" />
+    <Content Include="Veritabani\DbSeyehat24A.bak" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="packages.config" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>55840</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44396/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Bu proje bu bilgisayarda olmayan NuGet paketlerine başvuru yapıyor. Bunları indirmek için NuGet Paket Geri Yükleme'yi kullanın. Daha fazla bilgi için, bkz. http://go.microsoft.com/fwlink/?LinkID=322105. Eksik dosya: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

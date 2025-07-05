@@ -1,0 +1,275 @@
+﻿@using SeyahatMVC24A.Models
+@model Sinifim
+
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/LayoutGezi.cshtml";
+}
+
+<section class="banner-area text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h6>@Model.anasayfatablom.FirstOrDefault().KUCUKBASLIK</h6>
+                <h1>
+                    @Model.anasayfatablom.FirstOrDefault().BUYUKBASLIK
+                </h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Banner Area End -->
+<!-- Welcome Area Starts -->
+<section class="welcome-area section-padding2">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-6 align-self-center">
+                <div class="welcome-img">
+                    <img src="~/Resimler/geziresim.jpg" style=" height:600px;width:600px;" class="img-fluid" alt="">
+                </div>
+            </div>
+            <div class="col-md-6 align-self-center">
+                <div class="welcome-text mt-5 mt-md-0">
+                    <h3><span class="style-change">HOŞGELDİNİZ</span> <br>Benim Hikayem...</h3>
+                    <p class="pt-3" style="font-size:16px;">
+                        @Html.Raw(Model.anasayfatablom.FirstOrDefault().HAKKIMDAYAZI)
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Welcome Area End -->
+<!-- Food Area starts -->
+<section class="food-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="section-top">
+                    <h3><span class="style-change">GEZİYORUM...</span> <br>Sizlerle Daha Güzel :) </h3>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var x in Model.blogtablom)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="single-food">
+                        <div class="food-img">
+                            <a href="/Blog/BlogDetay/@x.BLOGID">
+                                <img src="~/Resimler/@x.RESIM" class="img-fluid" alt="">
+                            </a>
+                        </div>
+                        <div class="food-content">
+                            <div class="d-flex justify-content-between">
+                                <h5>@x.BASLIK</h5>
+                                <span class="style-change">@x.TARIH.Value.ToString("dd.MMMM.yyyy")</span>
+                            </div>
+                            <p class="pt-3">@x.OZET</p>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+        </div>
+    </div>
+</section>
+<!-- Food Area End -->
+<!-- Reservation Area Starts -->
+<div class="reservation-area section-padding text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <h2>@Model.anasayfatablom.FirstOrDefault().RESIMYAZI1</h2>
+                <h4 class="mt-4">@Model.anasayfatablom.FirstOrDefault().RESIMYAZI2</h4>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Reservation Area End -->
+<!-- Deshes Area Starts -->
+<div class="deshes-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-top2 text-center">
+                    <h3>En <span>SON</span> Gezilerim</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-5 col-md-6 align-self-center">
+                <h1>01.</h1>
+                <div class="deshes-text">
+                    <h3>
+                        <span>@Model.blogtablom.OrderByDescending(x => x.BLOGID).FirstOrDefault().BASLIK</span>
+
+                        <br> @Model.blogtablom.OrderByDescending(x => x.BLOGID).FirstOrDefault().KATEGORI
+                    </h3>
+
+                    <p class="pt-3" style="font-size:16px;">@Model.blogtablom.OrderByDescending(x => x.BLOGID).FirstOrDefault().OZET</p>
+
+                    <span class="style-change">@Model.blogtablom.OrderByDescending(x => x.BLOGID).FirstOrDefault().TARIH.Value.ToString("dd.MMM.yyyy")</span>
+
+                    <a href="#" class="template-btn3 mt-3">Daha Fazla... <span><i class="fa fa-long-arrow-right"></i></span></a>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-2 col-md-6 align-self-center mt-4 mt-md-0">
+                <img src="~/Resimler/@Model.blogtablom.OrderByDescending(x=>x.BLOGID).FirstOrDefault().RESIM" alt="" class="img-fluid">
+            </div>
+        </div>
+        <div class="row mt-5">
+            <div class="col-lg-5 col-md-6 align-self-center order-2 order-md-1 mt-4 mt-md-0">
+                <img src="~/Resimler/@Model.blogtablom.OrderByDescending(x=>x.BLOGID).Skip(1).Take(1).FirstOrDefault().RESIM" alt="" class="img-fluid">
+            </div>
+            <div class="col-lg-5 offset-lg-2 col-md-6 align-self-center order-1 order-md-2">
+                <h1>02.</h1>
+                <div class="deshes-text">
+                    <h3>
+                        <span>@Model.blogtablom.OrderByDescending(x => x.BLOGID).Skip(1).Take(1).FirstOrDefault().BASLIK</span>
+                        <br> @Model.blogtablom.OrderByDescending(x => x.BLOGID).Skip(1).Take(1).FirstOrDefault().KATEGORI
+                    </h3>
+                    <p class="pt-3">@Model.blogtablom.OrderByDescending(x => x.BLOGID).Skip(1).Take(1).FirstOrDefault().OZET</p>
+                    <span class="style-change">@Model.blogtablom.OrderByDescending(x => x.BLOGID).Skip(1).Take(1).FirstOrDefault().TARIH.Value.ToString("dd.MMMM.yyyy")</span>
+                    <a href="#" class="template-btn3 mt-3">Daha Fazla... <span><i class="fa fa-long-arrow-right"></i></span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Deshes Area End -->
+<!-- Testimonial Area Starts -->
+<section class="testimonial-area section-padding4">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-top2 text-center">
+                    <h3>Okuyucular <span>Söylüyor</span></h3>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="testimonial-slider owl-carousel">
+                    @foreach (var c in Model.yorumtablom)
+                    {
+                        <div class="single-slide d-sm-flex">
+                            <div class="customer-img mr-4 mb-4 mb-sm-0">
+                                <img src="~/Resimler/yorumcu.jpg" alt="">
+                            </div>
+                            <div class="customer-text">
+                                <h5>@c.ADSOYAD</h5>
+                                @* <span><i>Chief Customer</i></span>*@
+                                <p class="pt-3">@c.YORUM</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Testimonial Area End -->
+<!-- Update Area Starts -->
+<section class="update-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-top2 text-center">
+                    <h3>En Çok <span>LİKE Alan</span> BLOGLARIM</h3>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @foreach (var x in Model.blogtablom.OrderByDescending(x => x.BEGENI).Take(3).ToList())
+            {
+                <div class="col-md-4">
+                    <div class="single-food">
+                        <div class="food-img">
+                            <img src="~/Resimler/@x.RESIM" class="img-fluid" alt="">
+                        </div>
+                        <div class="food-content">
+                            <div class="post-admin d-lg-flex mb-3">
+                                <span class="mr-5 d-block mb-2 mb-lg-0"><i class="fa fa-user-o mr-2"></i>@x.YAZAR</span>
+                                <span><i class="fa fa-calendar-o mr-2"></i>@x.TARIH.Value.ToString("dd.MMMM.yyyy")</span>
+                            </div>
+                            <h5>@x.BASLIK</h5>
+                            @if (x.OZET.Length > 100)
+                            {
+                                <p>@x.OZET.Substring(0, 100)...</p>
+                            }
+                            else
+                            {
+                                <p>@x.OZET</p>
+                            }
+                            <a href="#" class="template-btn3 mt-2">Ayrıntılar... <span><i class="fa fa-long-arrow-right"></i></span></a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+<!-- Update Area End -->
+<!-- Table Area Starts -->
+<section class="table-area section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-top2 text-center">
+                    <h3>Book <span>your</span> table</h3>
+                    <p><i>Beast kind form divide night above let moveth bearing darkness.</i></p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-8 offset-lg-2">
+                <form action="#">
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                        </div>
+                        <input type="text" id="datepicker">
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                        </div>
+                        <input type="text" id="datepicker2">
+                    </div>
+                    <div class="input-group mb-3">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-user-o"></i></span>
+                        </div>
+                        <input type="text">
+                    </div>
+                    <div class="table-btn text-center">
+                        <a href="#" class="template-btn template-btn2 mt-4">book a table</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Table Area End -->
+<!-- Footer Area Starts -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["yu"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Artık sitemize üyesiniz!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

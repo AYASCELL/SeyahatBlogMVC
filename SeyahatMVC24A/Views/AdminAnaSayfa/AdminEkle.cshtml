@@ -1,0 +1,90 @@
+﻿@model SeyahatMVC24A.Models.TBLADMIN
+
+@{
+    ViewBag.Title = "AdminEkle";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+<style>
+    .a{
+        font-size:20px;
+        font-family:Arial, Helvetica, sans-serif;
+
+    }
+</style>
+
+<h2>Yeni Admin Ekle</h2>
+
+@using (Html.BeginForm("AdminEkle", "AdminAnaSayfa", FormMethod.Post))
+{
+    <div class="form-group">
+        <label>ADSOYAD</label>
+        @Html.TextBoxFor(x => x.ADSOYAD, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.ADSOYAD, "", new { @style = "color:red" })
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>KULLANICI ADI</label>
+        @Html.TextBoxFor(x => x.KULLANICIADI, new { @class = "form-control"})
+        @Html.ValidationMessageFor(x=>x.KULLANICIADI,"",new
+   {@style= "color:blue;font-size:20px;font-family:Arial, Helvetica, sans-serif;" })
+   
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>EMAİL</label>
+        <input type="email" required class="form-control" name="EMAIL" />
+    </div>
+    <br />
+
+    <div class="form-group">
+        <label>ŞİFRE</label>
+        <input type="text" required class="form-control" name="SIFRE" value="123" />
+    </div>
+    <br />
+
+    <button class="btn btn-success">KAYDET</button>
+
+}
+<br />
+<br />
+<h3> ADMİN LİSTESİ</h3>
+
+<table class="table table-flush-spacing">
+    <tr>
+        <td>ID</td>
+        <td>ADSOYAD</td>
+        <td>KULLANICIADI</td>
+        <td>SIFRE</td>
+        <td>EMAIL</td>
+        <td>SİL</td>
+    </tr>
+    @foreach (var x in ViewBag.adm)
+    {
+        <tr>
+            <td>@x.ID</td>
+            <td>@x.ADSOYAD</td>
+            <td>@x.KULLANICIADI</td>
+            <td>@x.SIFRE</td>
+            <td>@x.EMAIL</td>
+            <td>
+                <a href="/AdminAnaSayfa/AdminSil/@x.ID"
+                   class="btn btn-danger">ONAYSIZ SİL</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["adminsil"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Admin Silindi!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

@@ -1,0 +1,48 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/AdminLayout.cshtml";
+}
+
+<h2 style="text-align:center;margin-top:200px;">
+    2025 ZMYO SEYEHAT BLOG SİTESİ
+
+    <br /><br /><br /> YÖNETİM PANELİNE HOŞ GELDİNİZ
+</h2>
+
+<h3> Sadece KULLANICI ADI:y ve ŞİFRE:1 ile giriş yaparsan Yeni Admin Ekleyebilirsin !!!</h3>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@if (TempData["adminekle"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Yeni Admin Eklendi!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["sifreguncelle"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Şifreniz Güncellendi!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}
+
+@if (TempData["hg"] != null)
+{
+    <script>
+        Swal.fire({
+            title: "Hakkımda Yazınız Güncellendi!",
+            icon: "success",
+            draggable: true
+        });
+    </script>
+}

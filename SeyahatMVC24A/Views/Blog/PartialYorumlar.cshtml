@@ -1,0 +1,38 @@
+﻿@using SeyahatMVC24A.Models
+@model List<TBLYORUM>
+
+
+<div class="comments-area">
+    <h4>@Model.Count YORUM</h4>
+    @foreach (var x in Model)
+    {
+        <div class="comment-list">
+            <div class="single-comment justify-content-between d-flex">
+                <div class="user justify-content-between d-flex">
+                    <div class="thumb">
+                        <img src="~/foodfun/assets/images/blog-details/c1.jpg" alt="">
+                    </div>
+                    <div class="desc">
+                        <h5><a href="#">@x.ADSOYAD</a></h5>
+
+                        @for (int i = 0; i < x.YILDIZ; i++)
+                        {
+                            <img src="~/Resimler/doluyildiz.png" width="40" />
+                        }
+
+                        @for (int i = 0; i < 5 - x.YILDIZ; i++)
+                        {
+                            <img src="~/Resimler/bosyildiz.png" width="30" />
+                        }
+
+                        <p class="date">@x.TARIH.Value.ToString("dd.MMMM.yyyy") </p>
+                        <p class="comment">
+                            @x.YORUM
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
