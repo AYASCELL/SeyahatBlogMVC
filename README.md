@@ -45,3 +45,7 @@ Frontend: HTML, CSS, JavaScript, Bootstrap
 
 
 Veritabanı: MSSQL
+
+
+
+Editör: Visual Studio 2022
